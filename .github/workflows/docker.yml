@@ -1,0 +1,19 @@
+name: Docker Practice
+on: [push, workflow_dispatch]
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t mysite-nginx .
+      - name: Run container
+        run: docker run -d -p 8080:80 --name mysite mysite-nginx
+      - name: Images and containers
+        run: |
+          docker images
+          docker ps
+      - name: Test webpage
+        run: |
+          sleep 3
+          curl http://localhost:8080
